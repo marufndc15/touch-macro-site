@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn" data-language="bn" data-palette="deep-purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch Macro</title>
+<meta name="description" content="An Android app that repeats your taps, swipes and holds for you.">
+<meta property="og:title" content="Touch Macro">
+<meta property="og:description" content="একবার দেখিয়ে দিন, বাকিটা অ্যাপ করবে।">
+<meta property="og:image" content="https://marufndc15.github.io/touch-macro-site/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="tools">
+    <button class="palette round" aria-label="রং বদলান"><i></i></button>
+    <button class="language" role="switch" aria-checked="false" aria-label="ভাষা: বাংলা"><span>অ</span><span>A</span></button>
+  </div>
+  <div class="welcome">
+    <div class="intro">
+      <h1>Touch Macro</h1>
+      <p class="tagline" lang="bn">আপনার ট্যাপ, সোয়াইপ আর চেপে রাখা নিজে থেকে বারবার করে দেওয়ার Android অ্যাপ।</p>
+      <p class="tagline" lang="en">An Android app that repeats your taps, swipes and holds for you.</p>
+      <a class="get" href="https://github.com/marufndc15/touch-macro-site/releases/latest/download/touch-macro.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 3v11m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span lang="bn">অ্যাপ নামান</span><span lang="en">Get the app</span>
+      </a>
+      <p id="release"><span lang="bn">Android 8 বা নতুন</span><span lang="en">Android 8 or newer</span></p>
+      <div class="scan">
+        <img src="qr.svg" alt="QR">
+        <p lang="bn">পিসিতে আছেন? ফোনের ক্যামেরা দিয়ে স্ক্যান করলে পেজটা ফোনে খুলবে।</p>
+        <p lang="en">On a PC? Scan this with your phone's camera to open the page there.</p>
+      </div>
+    </div>
+    <svg id="pad" viewBox="0 0 108 80" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#d9c4ff" stop-opacity=".45"/><stop offset="1" stop-color="#d9c4ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfc3e2"/></linearGradient>
+      </defs>
+      <ellipse cx="54" cy="42" rx="54" ry="38" fill="url(#glow)"/>
+      <path d="M30 14h48c14 0 21 9 24 24l4 21c2 13-13 18-20 8l-8-11H30l-8 11c-7 10-22 5-20-8l4-21c3-15 10-24 24-24z" fill="url(#shell)"/>
+      <rect x="45" y="20" width="18" height="13" rx="3" fill="#2b2036"/><text id="count" x="54" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#ffc94d">1</text>
+      <path d="M22 24h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#5b4a6e"/>
+      <circle cx="42" cy="47" r="6" fill="#5b4a6e"/><circle cx="66" cy="47" r="6" fill="#5b4a6e"/>
+      <circle cx="82" cy="25" r="4.600" fill="#7f6a95"/><circle cx="92" cy="35" r="4.600" fill="#a83556"/><circle cx="82" cy="45" r="4.600" fill="#47788f"/><circle cx="72" cy="35" r="4.600" fill="#63806a"/>
+      <circle id="press" r="4.600" fill="#ffc94d" opacity="0"/><circle id="ripple" r="5" fill="none" stroke="#ffc94d" stroke-width="1.200" opacity="0"/>
+    </svg>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section>
+    <h2><span lang="bn">যা যা করা যায়</span><span lang="en">What it does</span></h2>
+    <ul class="folders">
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">রেকর্ড করুন</span><span lang="en">Record it</span></h3>
+        <p lang="bn">অ্যাপের উপরে স্বাভাবিকভাবে ছুঁয়ে যান। কোথায় ছুঁলেন আর মাঝে কত দেরি, সব নিজে থেকে সেভ হয়।</p>
+        <p lang="en">Touch the app as you always do. Every place and every delay is saved by itself.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">ইচ্ছামতো বদলান</span><span lang="en">Change anything</span></h3>
+        <p lang="bn">প্রতিটা ধাপের জায়গা, নাম আর দেরি বদলানো যায়, মিলিসেকেন্ড ধরে। মাঝখানে নতুন ধাপও যোগ করা যায়।</p>
+        <p lang="en">Change the place, name and delay of every step, to the millisecond, or put a new step in between.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">বারবার চালান</span><span lang="en">Repeat it</span></h3>
+        <p lang="bn">১০,০০০ বার পর্যন্ত চালান। ছোট ভাসমান প্যানেল থেকে থামান বা আবার শুরু করুন।</p>
+        <p lang="en">Play it up to 10,000 times. Pause, restart or stop it from a small floating panel.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">প্রতি অ্যাপের প্রোফাইল</span><span lang="en">A profile for each app</span></h3>
+        <p lang="bn">এক প্রোফাইলে অনেক ম্যাক্রো রাখুন। চাইলে নিজের Google Drive-এ ব্যাকআপও রাখা যায়।</p>
+        <p lang="en">Keep many macros in one profile. You can also back them up to your own Google Drive.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span lang="bn">যেভাবে বসাবেন</span><span lang="en">How to install</span></h2>
+    <ol class="steps">
+      <li><span lang="bn">Android ফোনে উপরের “অ্যাপ নামান” বোতামটি চাপুন।</span><span lang="en">Tap “Get the app” above on your Android phone.</span></li>
+      <li><span lang="bn">নামানো ফাইলটি খুলুন। ফোন “অজানা উৎস” থেকে বসানোর অনুমতি চাইলে এই ব্রাউজারকে অনুমতি দিন।</span><span lang="en">Open the downloaded file. If the phone asks, allow your browser to install apps.</span></li>
+      <li><span lang="bn">অ্যাপ খুলে Accessibility অনুমতি দিন। Google দিয়ে সাইন ইন করা বা না করা আপনার ইচ্ছা।</span><span lang="en">Open the app and turn on its Accessibility service. Signing in with Google is up to you.</span></li>
+    </ol>
+  </section>
+
+  <section class="drive">
+    <h2><span lang="bn">আপনার তথ্য</span><span lang="en">Your data</span></h2>
+    <p lang="bn">ট্যাপ চালাতে আর অন্য অ্যাপের উপরে বোতাম দেখাতে অ্যাপটি Android-এর Accessibility সার্ভিস ব্যবহার করে। স্ক্রিনের কোনো লেখা পড়ে না। সাইন ইন না করলে ম্যাক্রো শুধু আপনার ডিভাইসেই থাকে। সাইন ইন করলে আপনার নিজের Google Drive-এর একটা আলাদা ফোল্ডারে ব্যাকআপ হয়, আপনার অন্য ফাইল অ্যাপ দেখতে পায় না।</p>
+    <p lang="en">The app uses Android's Accessibility service to perform your taps and to show its buttons over other apps. It does not read the text on your screen. If you do not sign in, your macros stay on your device. If you do, they are backed up to a separate folder in your own Google Drive, and the app cannot see your other files.</p>
+  </section>
+</main>
+<footer>
+  <span>Touch Macro</span>
+  <a href="https://touch-macro.maruf-ndc15.workers.dev/privacy"><span lang="bn">গোপনীয়তার নীতি (ইংরেজিতে)</span><span lang="en">Privacy policy</span></a>
+</footer>
+<script src="dots.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
